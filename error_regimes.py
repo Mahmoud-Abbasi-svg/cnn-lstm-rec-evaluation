@@ -87,7 +87,7 @@ def main():
            f"households ({len(runs)} seeds, mean $\\pm$ std). Persistence's absolute error equals the step size, so "
            "its MAE in each band is the mean step. ``Share'' is the fraction of test minutes in the band; "
            "``Pers. error share'' is the band's fraction of persistence's total absolute error. Bold marks the "
-           "lowest MAE in each row.}\n"
+           "lowest MAE in each row; it does not indicate statistical significance.}\n"
            "\\label{tab:error_regimes}\n\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}{lrrrccc}\n\\toprule\n"
            "Step size & Share (\\%) & Pers. error share (\\%) & Persistence & "
            + " & ".join(LABEL[m] for m in MODELS) + " \\\\\n\\midrule\n" + "\n".join(rows)

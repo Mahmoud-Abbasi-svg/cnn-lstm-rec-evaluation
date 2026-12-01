@@ -77,8 +77,9 @@ python error_regimes.py results_es
 python make_figures.py results_es
 ```
 
-Step 2 can be run directly on the result files included here, without retraining (the household profile in
-Table 7, Table 5 and Figure 3 also read the StoreNet CSVs).
+Step 2 needs no retraining: it works on the result files included here. It does need the StoreNet CSVs in
+`data/`, because `aggregate.py` reads them for the household profile of Table 7, `error_regimes.py` for Table 5
+and `make_figures.py` for Figure 3.
 
 The published runs used one NVIDIA H100 80 GB GPU per run, Python 3.13.5, PyTorch 2.15.0 and CUDA 13.2, with
 cuDNN in deterministic mode. Re-running on the same software and hardware reproduces the per-seed results;

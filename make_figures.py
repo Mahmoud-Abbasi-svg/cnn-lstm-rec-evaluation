@@ -145,7 +145,8 @@ def fig_example(runs, household="H2", hours=24):
         if mod in npz.files:
             ax.plot(*broken(w(npz[mod])), color=COLOR[mod], lw=0.8, alpha=0.85, label=LABEL[mod])
     for j in np.flatnonzero(gap):
-        ax.axvspan(t[j - 1], t[j], color="0.9", lw=0, label="Data gap" if j == np.flatnonzero(gap)[0] else None)
+        # No targets here: a missing record breaks the run, and a new window needs L + W - 1 minutes of history.
+        ax.axvspan(t[j - 1], t[j], color="0.9", lw=0, label="No forecasts" if j == np.flatnonzero(gap)[0] else None)
     import matplotlib.dates as mdates
     ax.xaxis.set_major_locator(mdates.HourLocator(byhour=range(0, 24, 3)))
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b\n%H:%M"))

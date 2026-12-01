@@ -316,7 +316,8 @@ def write_latex(S, models, tdir):
         "\\begin{table}[t]\n\\centering\n"
         f"\\caption{{Main benchmark on the pooled test set (ten households, {n} seeds, mean $\\pm$ std). "
         "Errors are in watts after inverse scaling. The persistence row is a deterministic reference. "
-        "Bold marks the best value in each column (lowest error, highest $R^2$), persistence included.}\n"
+        "Bold marks the best value in each column (lowest error, highest $R^2$), persistence included; it does "
+        "not indicate statistical significance (see Table~\\ref{tab:significance}).}\n"
         "\\label{tab:main_benchmark}\n\\resizebox{\\textwidth}{!}{%\n\\begin{tabular}{lcccc}\n\\toprule\n"
         "Model & RMSE (W) & MAE (W) & $R^2$ & SMAPE (\\%) \\\\\n\\midrule\n" + "\n".join(rows) +
         "\n\\bottomrule\n\\end{tabular}}\n\\end{table}\n", encoding="utf-8")
@@ -381,7 +382,7 @@ def write_latex(S, models, tdir):
         "similar numbers of windows; pooled $R^2$ is higher than per-household $R^2$ because the pooled target "
         "variance also contains the differences in load level between households. "
         "In each row, bold marks the lowest MAE (persistence included) and the highest $R^2$ of the learned "
-        "models.}\n"
+        "models; it does not indicate statistical significance.}\n"
         "\\label{tab:household}\n\\resizebox{\\textwidth}{!}{%\n"
         f"\\begin{{tabular}}{{lcc{'c' * (2 * k + 1)}}}\n\\toprule\n"
         f" & & & \\multicolumn{{{k + 1}}}{{c}}{{MAE (W)}} & \\multicolumn{{{k}}}{{c}}{{$R^2$}} \\\\\n"
@@ -397,18 +398,22 @@ def write_latex(S, models, tdir):
             name += "\\%"
         if s == "clean":
             name = "Clean"
-        b = best_set([d[m]["mae"]["mean"] for m in models], 1)
+        # Persistence uses only past consumption, which is never perturbed: its MAE is the clean value everywhere.
+        pers = S["persistence"]["mae"]
+        b = best_set([d[m]["mae"]["mean"] for m in models] + [pers], 1)
         rows.append(f"{name} & " + " & ".join(
             bold(f"{d[m]['mae']['mean']:.1f}", i in b) + f" ({d[m]['mae_degradation_pct']:+.1f}\\%)"
-            for i, m in enumerate(models)) + " \\\\")
+            for i, m in enumerate(models)) + f" & {bold(f'{pers:.1f}', k in b)} (+0.0\\%) \\\\")
     (tdir / "table_e_robustness.tex").write_text(
         "\\begin{table}[t]\n\\centering\n"
-        f"\\caption{{Robustness: pooled test MAE in W ({n} seeds, mean) and change relative to the clean "
-        "condition. Perturbations are applied to the scaled test inputs only; models are trained on clean data. "
-        "Bold marks the lowest MAE in each row.}\n"
+        f"\\caption{{Robustness: pooled test MAE in W ({n} seeds, mean) and its change relative to the clean "
+        "condition; each percentage is the mean over seeds of the per-seed relative change. Perturbations are "
+        "applied to the scaled test inputs only; models are trained on clean data. Persistence uses only the past "
+        "consumption, which is not perturbed, so its MAE is the same in every scenario. Bold marks the lowest MAE "
+        "in each row, persistence included; it does not indicate statistical significance.}\n"
         "\\label{tab:robustness}\n"
-        f"\\begin{{tabular}}{{l{'c' * k}}}\n\\toprule\n"
-        f"Scenario & {head} \\\\\n\\midrule\n" + "\n".join(rows) +
+        f"\\begin{{tabular}}{{l{'c' * (k + 1)}}}\n\\toprule\n"
+        f"Scenario & {head} & Persistence \\\\\n\\midrule\n" + "\n".join(rows) +
         "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n", encoding="utf-8")
 
     # Table F: significance

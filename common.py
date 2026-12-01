@@ -34,7 +34,6 @@ from sklearn.preprocessing import MinMaxScaler
 
 import os
 
-# Folder with H*_W.csv and weather.csv. Override with the DCAI_DATA environment variable.
 # StoreNet CSV files (H1_W.csv ... H10_W.csv, weather.csv); override with the DCAI_DATA environment variable.
 DATA_PATH = Path(os.environ.get("DCAI_DATA", Path(__file__).resolve().parent / "data"))
 
@@ -266,9 +265,10 @@ class PatchTSTRegressor(nn.Module):
     """Compact PatchTST-style encoder (Nie et al., ICLR 2023) for one-step regression.
 
     Channel-independent patching with a shared Transformer encoder, as in
-    PatchTST. Because the target (consumption) is not itself an input channel,
-    the per-channel patch representations are flattened and mapped to the
-    scalar forecast by a linear head.
+    PatchTST. The task is a single target (next-minute consumption) predicted
+    from all input channels, past consumption included, so instead of PatchTST's
+    per-channel forecasting head the patch representations of all channels are
+    flattened and mapped to the scalar forecast by one linear head.
     """
 
     def __init__(self, input_dim, seq_length=60, patch_len=12, stride=6, d_model=64,
