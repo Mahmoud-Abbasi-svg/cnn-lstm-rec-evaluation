@@ -1,0 +1,5 @@
+data/*.csv
+logs/
+__pycache__/
+.venv*/
+*.pyc

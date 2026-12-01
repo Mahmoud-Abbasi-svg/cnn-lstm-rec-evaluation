@@ -1,0 +1,37 @@
+\begin{table}[t]
+\centering
+\caption{Paired comparisons over 10 seeds. Relative improvement is positive when the first-named model is better. $p_{\text{sign}}$: exact two-sided sign test; $p_{\text{flip}}$: exact two-sided paired sign-flip permutation test; $d$: Cohen's $d$ of the paired differences; W/T/L: seeds won/tied/lost by the first-named model. Persistence is deterministic, so the comparisons against it count how many seeds beat one fixed value; only the sign test is reported for them.}
+\label{tab:significance}
+\begin{tabular}{lccccc}
+\toprule
+Metric & Rel.~impr.~(\%) & $p_{\text{sign}}$ & $p_{\text{flip}}$ & $d$ & W / T / L \\
+\midrule
+\multicolumn{6}{l}{\textit{CNN-LSTM vs Baseline LSTM}} \\
+RMSE & $-0.56$ & 0.754 & 0.178 & $-0.45$ & 4 / 0 / 6 \\
+MAE & $-2.45$ & 0.109 & 0.096 & $-0.60$ & 2 / 0 / 8 \\
+$R^2$ & $-0.17$ & 0.754 & 0.178 & $-0.45$ & 4 / 0 / 6 \\
+SMAPE & +0.64 & 1.000 & 0.834 & 0.06 & 5 / 0 / 5 \\
+\multicolumn{6}{l}{\textit{CNN-LSTM vs PatchTST}} \\
+RMSE & +5.44 & 0.002 & 0.002 & 4.00 & 10 / 0 / 0 \\
+MAE & +17.04 & 0.002 & 0.002 & 1.95 & 10 / 0 / 0 \\
+$R^2$ & +1.81 & 0.002 & 0.002 & 3.94 & 10 / 0 / 0 \\
+SMAPE & +27.18 & 0.002 & 0.002 & 1.37 & 10 / 0 / 0 \\
+\midrule
+\multicolumn{6}{l}{\textit{Baseline LSTM vs persistence}} \\
+RMSE & +10.34 & 0.002 & -- & -- & 10 / 0 / 0 \\
+MAE & $-9.96$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+$R^2$ & +3.75 & 0.002 & -- & -- & 10 / 0 / 0 \\
+SMAPE & $-114.71$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+\multicolumn{6}{l}{\textit{CNN-LSTM vs persistence}} \\
+RMSE & +9.84 & 0.002 & -- & -- & 10 / 0 / 0 \\
+MAE & $-12.65$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+$R^2$ & +3.58 & 0.002 & -- & -- & 10 / 0 / 0 \\
+SMAPE & $-113.35$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+\multicolumn{6}{l}{\textit{PatchTST vs persistence}} \\
+RMSE & +4.65 & 0.002 & -- & -- & 10 / 0 / 0 \\
+MAE & $-35.79$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+$R^2$ & +1.74 & 0.002 & -- & -- & 10 / 0 / 0 \\
+SMAPE & $-192.97$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+\bottomrule
+\end{tabular}
+\end{table}

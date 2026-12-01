@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Causal spectral-feature ablation for the CNN-LSTM. Upper block: pooled test metrics of the four input variants (10 seeds, mean $\pm$ std; RMSE and MAE in W); bold marks the best value in each column. Lower block: relative improvement over \texttt{nofft} in \% (positive values mean better than \texttt{nofft}), with the exact two-sided paired sign-flip permutation-test $p$-value in parentheses.}
+\label{tab:fft_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Feature mode & RMSE (W) & MAE (W) & $R^2$ & SMAPE (\%) \\
+\midrule
+\texttt{nofft} & 356.8 $\pm$ 2.3 & 137.6 $\pm$ 9.6 & 0.864 $\pm$ 0.002 & 38.6 $\pm$ 6.8 \\
+\texttt{fft\_real} & 355.5 $\pm$ 2.7 & 138.6 $\pm$ 7.4 & 0.865 $\pm$ 0.002 & 35.9 $\pm$ 3.5 \\
+\texttt{fft\_imag} & \textbf{354.5 $\pm$ 3.2} & 136.0 $\pm$ 6.9 & \textbf{0.866 $\pm$ 0.002} & 35.1 $\pm$ 3.1 \\
+\texttt{fft\_both} & 356.1 $\pm$ 2.8 & \textbf{134.5 $\pm$ 4.6} & 0.865 $\pm$ 0.002 & \textbf{34.2 $\pm$ 2.4} \\
+\midrule
+\multicolumn{5}{l}{\textit{Relative improvement vs \texttt{nofft} (\%), sign-flip $p$ in parentheses:}} \\
+\texttt{fft\_real} & +0.36 (0.229) & $-0.72$ (0.764) & +0.11 (0.229) & +7.06 (0.287) \\
+\texttt{fft\_imag} & +0.66 (0.021) & +1.12 (0.670) & +0.21 (0.021) & +9.15 (0.160) \\
+\texttt{fft\_both} & +0.20 (0.506) & +2.25 (0.441) & +0.06 (0.506) & +11.42 (0.084) \\
+\bottomrule
+\end{tabular}}
+\end{table}

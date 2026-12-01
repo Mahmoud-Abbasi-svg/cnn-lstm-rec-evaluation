@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Robustness: pooled test MAE in W (10 seeds, mean) and change relative to the clean condition. Perturbations are applied to the scaled test inputs only; models are trained on clean data. Bold marks the lowest MAE in each row.}
+\label{tab:robustness}
+\begin{tabular}{lccc}
+\toprule
+Scenario & Baseline LSTM & CNN-LSTM & PatchTST \\
+\midrule
+Clean & 136.7 (+0.0\%) & \textbf{134.5} (+0.0\%) & 163.3 (+0.0\%) \\
+Missing weather 5\% & 136.9 (+0.1\%) & \textbf{136.0} (+1.2\%) & 164.2 (+0.6\%) \\
+Missing weather 10\% & \textbf{137.1} (+0.3\%) & 137.4 (+2.1\%) & 165.1 (+1.2\%) \\
+Missing weather 15\% & \textbf{137.2} (+0.4\%) & 138.4 (+2.9\%) & 165.6 (+1.6\%) \\
+Missing weather 20\% & \textbf{137.3} (+0.5\%) & 139.3 (+3.6\%) & 166.2 (+1.9\%) \\
+Noise $\sigma$=0.05 & 145.6 (+6.7\%) & \textbf{145.2} (+8.0\%) & 178.0 (+9.2\%) \\
+Noise $\sigma$=0.10 & \textbf{162.6} (+19.4\%) & 165.2 (+23.0\%) & 196.6 (+20.9\%) \\
+Noise $\sigma$=0.15 & \textbf{181.1} (+33.1\%) & 187.8 (+39.8\%) & 212.7 (+31.0\%) \\
+Noise $\sigma$=0.20 & \textbf{199.8} (+46.8\%) & 212.4 (+58.1\%) & 226.7 (+39.8\%) \\
+\bottomrule
+\end{tabular}
+\end{table}

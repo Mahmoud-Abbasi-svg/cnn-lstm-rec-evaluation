@@ -1,0 +1,40 @@
+--mode main --seed 42
+--mode ablation --feature-mode nofft --seed 42
+--mode ablation --feature-mode fft_real --seed 42
+--mode ablation --feature-mode fft_imag --seed 42
+--mode main --seed 43
+--mode ablation --feature-mode nofft --seed 43
+--mode ablation --feature-mode fft_real --seed 43
+--mode ablation --feature-mode fft_imag --seed 43
+--mode main --seed 44
+--mode ablation --feature-mode nofft --seed 44
+--mode ablation --feature-mode fft_real --seed 44
+--mode ablation --feature-mode fft_imag --seed 44
+--mode main --seed 45
+--mode ablation --feature-mode nofft --seed 45
+--mode ablation --feature-mode fft_real --seed 45
+--mode ablation --feature-mode fft_imag --seed 45
+--mode main --seed 46
+--mode ablation --feature-mode nofft --seed 46
+--mode ablation --feature-mode fft_real --seed 46
+--mode ablation --feature-mode fft_imag --seed 46
+--mode main --seed 47
+--mode ablation --feature-mode nofft --seed 47
+--mode ablation --feature-mode fft_real --seed 47
+--mode ablation --feature-mode fft_imag --seed 47
+--mode main --seed 48
+--mode ablation --feature-mode nofft --seed 48
+--mode ablation --feature-mode fft_real --seed 48
+--mode ablation --feature-mode fft_imag --seed 48
+--mode main --seed 49
+--mode ablation --feature-mode nofft --seed 49
+--mode ablation --feature-mode fft_real --seed 49
+--mode ablation --feature-mode fft_imag --seed 49
+--mode main --seed 50
+--mode ablation --feature-mode nofft --seed 50
+--mode ablation --feature-mode fft_real --seed 50
+--mode ablation --feature-mode fft_imag --seed 50
+--mode main --seed 51
+--mode ablation --feature-mode nofft --seed 51
+--mode ablation --feature-mode fft_real --seed 51
+--mode ablation --feature-mode fft_imag --seed 51

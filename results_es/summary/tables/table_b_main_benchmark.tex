@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Main benchmark on the pooled test set (ten households, 10 seeds, mean $\pm$ std). Errors are in watts after inverse scaling. The persistence row is a deterministic reference. Bold marks the best value in each column (lowest error, highest $R^2$), persistence included.}
+\label{tab:main_benchmark}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Model & RMSE (W) & MAE (W) & $R^2$ & SMAPE (\%) \\
+\midrule
+Baseline LSTM & \textbf{348.0 $\pm$ 2.4} & 126.3 $\pm$ 4.2 & \textbf{0.871 $\pm$ 0.002} & 33.2 $\pm$ 2.9 \\
+CNN-LSTM & 349.9 $\pm$ 3.9 & 129.3 $\pm$ 4.2 & 0.869 $\pm$ 0.003 & 33.0 $\pm$ 3.5 \\
+PatchTST & 370.0 $\pm$ 5.0 & 155.9 $\pm$ 11.8 & 0.854 $\pm$ 0.004 & 45.3 $\pm$ 7.7 \\
+\midrule
+Persistence ($\hat{c}_t = c_{t-1}$) & 388.1 & \textbf{114.8} & 0.839 & \textbf{15.4} \\
+\bottomrule
+\end{tabular}}
+\end{table}

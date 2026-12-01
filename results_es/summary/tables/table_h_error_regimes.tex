@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Test MAE (W) by the size of the one-minute consumption step $|c_t - c_{t-1}|$, pooled over households (10 seeds, mean $\pm$ std). Persistence's absolute error equals the step size, so its MAE in each band is the mean step. ``Share'' is the fraction of test minutes in the band; ``Pers. error share'' is the band's fraction of persistence's total absolute error. Bold marks the lowest MAE in each row.}
+\label{tab:error_regimes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrccc}
+\toprule
+Step size & Share (\%) & Pers. error share (\%) & Persistence & Baseline LSTM & CNN-LSTM & PatchTST \\
+\midrule
+$<$10 W & 61.8 & 1.3 & \textbf{2.4} & 33.3 $\pm$ 5.9 & 35.7 $\pm$ 6.0 & 62.9 $\pm$ 15.2 \\
+10--100 W & 23.4 & 7.5 & \textbf{36.6} & 74.5 $\pm$ 4.1 & 77.4 $\pm$ 5.5 & 103.2 $\pm$ 13.0 \\
+100--500 W & 7.8 & 15.5 & \textbf{230.3} & 246.2 $\pm$ 4.1 & 251.9 $\pm$ 5.9 & 264.1 $\pm$ 7.3 \\
+$\geq$500 W & 7.1 & 75.7 & 1225.9 & \textbf{975.0 $\pm$ 21.3} & 982.2 $\pm$ 27.6 & 1021.8 $\pm$ 27.5 \\
+\midrule
+All test minutes & 100.0 & 100.0 & \textbf{114.8} & 126.3 & 129.3 & 155.9 \\
+\bottomrule
+\end{tabular}}
+\end{table}

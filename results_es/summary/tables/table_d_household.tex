@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Household profile and per-household test MAE (W) and $R^2$, mean over 10 seeds. Mean load is the average consumption over the 42-day study period. The same trained models as Table~\ref{tab:main_benchmark} are evaluated on each household's test segment; the macro average is the unweighted mean over households, whereas Table~\ref{tab:main_benchmark} computes each metric once over all test windows. For MAE the two are almost identical because households contribute similar numbers of windows; pooled $R^2$ is higher than per-household $R^2$ because the pooled target variance also contains the differences in load level between households. In each row, bold marks the lowest MAE (persistence included) and the highest $R^2$ of the learned models.}
+\label{tab:household}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+ & & & \multicolumn{4}{c}{MAE (W)} & \multicolumn{3}{c}{$R^2$} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-10}
+Household & Mean load (W) & PV & Baseline LSTM & CNN-LSTM & PatchTST & Persistence & Baseline LSTM & CNN-LSTM & PatchTST \\
+\midrule
+H1 & 283 & yes & 57.0 & 58.2 & 88.2 & \textbf{35.6} & 0.872 & \textbf{0.875} & 0.847 \\
+H2 & 474 & yes & 110.1 & 114.5 & 132.3 & \textbf{108.1} & \textbf{0.812} & 0.810 & 0.800 \\
+H3 & 607 & yes & 102.4 & 105.9 & 132.4 & \textbf{98.9} & \textbf{0.892} & 0.890 & 0.867 \\
+H4 & 1422 & yes & \textbf{345.4} & 348.8 & 378.7 & 347.8 & \textbf{0.811} & 0.808 & 0.794 \\
+H5 & 250 & yes & 55.1 & 57.2 & 75.9 & \textbf{43.4} & \textbf{0.819} & \textbf{0.819} & 0.787 \\
+H6 & 671 & no & 133.3 & 135.1 & 160.1 & \textbf{125.9} & \textbf{0.800} & 0.797 & 0.778 \\
+H7 & 1010 & yes & 135.7 & 138.1 & 168.2 & \textbf{118.5} & \textbf{0.873} & \textbf{0.873} & 0.856 \\
+H8 & 745 & no & 97.1 & 101.1 & 125.5 & \textbf{82.6} & \textbf{0.948} & 0.947 & 0.937 \\
+H9 & 458 & no & 82.1 & 84.7 & 118.0 & \textbf{62.7} & \textbf{0.863} & 0.860 & 0.838 \\
+H10 & 858 & yes & 141.3 & 146.7 & 176.9 & \textbf{120.8} & \textbf{0.853} & 0.852 & 0.831 \\
+\midrule
+Macro avg. & & & 126.0 & 129.0 & 155.6 & \textbf{114.5} & \textbf{0.854} & 0.853 & 0.834 \\
+\bottomrule
+\end{tabular}}
+\end{table}

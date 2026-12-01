@@ -1,0 +1,37 @@
+\begin{table}[t]
+\centering
+\caption{Paired comparisons over 10 seeds. Relative improvement is positive when the first-named model is better. $p_{\text{sign}}$: exact two-sided sign test; $p_{\text{flip}}$: exact two-sided paired sign-flip permutation test; $d$: Cohen's $d$ of the paired differences; W/T/L: seeds won/tied/lost by the first-named model. Persistence is deterministic, so the comparisons against it count how many seeds beat one fixed value; only the sign test is reported for them.}
+\label{tab:significance}
+\begin{tabular}{lccccc}
+\toprule
+Metric & Rel.~impr.~(\%) & $p_{\text{sign}}$ & $p_{\text{flip}}$ & $d$ & W / T / L \\
+\midrule
+\multicolumn{6}{l}{\textit{CNN-LSTM vs Baseline LSTM}} \\
+RMSE & +0.94 & 0.109 & 0.014 & 1.00 & 8 / 0 / 2 \\
+MAE & +1.66 & 1.000 & 0.486 & 0.23 & 5 / 0 / 5 \\
+$R^2$ & +0.30 & 0.109 & 0.014 & 1.00 & 8 / 0 / 2 \\
+SMAPE & +7.75 & 1.000 & 0.168 & 0.48 & 5 / 0 / 5 \\
+\multicolumn{6}{l}{\textit{CNN-LSTM vs PatchTST}} \\
+RMSE & +4.96 & 0.002 & 0.002 & 5.84 & 10 / 0 / 0 \\
+MAE & +17.63 & 0.002 & 0.002 & 1.84 & 10 / 0 / 0 \\
+$R^2$ & +1.70 & 0.002 & 0.002 & 5.82 & 10 / 0 / 0 \\
+SMAPE & +24.46 & 0.002 & 0.002 & 1.79 & 10 / 0 / 0 \\
+\midrule
+\multicolumn{6}{l}{\textit{Baseline LSTM vs persistence}} \\
+RMSE & +7.36 & 0.002 & -- & -- & 10 / 0 / 0 \\
+MAE & $-19.10$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+$R^2$ & +2.71 & 0.002 & -- & -- & 10 / 0 / 0 \\
+SMAPE & $-139.89$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+\multicolumn{6}{l}{\textit{CNN-LSTM vs persistence}} \\
+RMSE & +8.24 & 0.002 & -- & -- & 10 / 0 / 0 \\
+MAE & $-17.12$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+$R^2$ & +3.02 & 0.002 & -- & -- & 10 / 0 / 0 \\
+SMAPE & $-121.30$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+\multicolumn{6}{l}{\textit{PatchTST vs persistence}} \\
+RMSE & +3.45 & 0.002 & -- & -- & 10 / 0 / 0 \\
+MAE & $-42.19$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+$R^2$ & +1.30 & 0.002 & -- & -- & 10 / 0 / 0 \\
+SMAPE & $-192.94$ & 0.002 & -- & -- & 0 / 0 / 10 \\
+\bottomrule
+\end{tabular}
+\end{table}

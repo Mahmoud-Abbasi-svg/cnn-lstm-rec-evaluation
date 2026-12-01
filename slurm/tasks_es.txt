@@ -1,0 +1,40 @@
+--mode main --seed 42 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode nofft --seed 42 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_real --seed 42 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_imag --seed 42 --epochs 50 --patience 5 --out-dir results_es
+--mode main --seed 43 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode nofft --seed 43 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_real --seed 43 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_imag --seed 43 --epochs 50 --patience 5 --out-dir results_es
+--mode main --seed 44 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode nofft --seed 44 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_real --seed 44 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_imag --seed 44 --epochs 50 --patience 5 --out-dir results_es
+--mode main --seed 45 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode nofft --seed 45 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_real --seed 45 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_imag --seed 45 --epochs 50 --patience 5 --out-dir results_es
+--mode main --seed 46 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode nofft --seed 46 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_real --seed 46 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_imag --seed 46 --epochs 50 --patience 5 --out-dir results_es
+--mode main --seed 47 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode nofft --seed 47 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_real --seed 47 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_imag --seed 47 --epochs 50 --patience 5 --out-dir results_es
+--mode main --seed 48 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode nofft --seed 48 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_real --seed 48 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_imag --seed 48 --epochs 50 --patience 5 --out-dir results_es
+--mode main --seed 49 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode nofft --seed 49 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_real --seed 49 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_imag --seed 49 --epochs 50 --patience 5 --out-dir results_es
+--mode main --seed 50 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode nofft --seed 50 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_real --seed 50 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_imag --seed 50 --epochs 50 --patience 5 --out-dir results_es
+--mode main --seed 51 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode nofft --seed 51 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_real --seed 51 --epochs 50 --patience 5 --out-dir results_es
+--mode ablation --feature-mode fft_imag --seed 51 --epochs 50 --patience 5 --out-dir results_es

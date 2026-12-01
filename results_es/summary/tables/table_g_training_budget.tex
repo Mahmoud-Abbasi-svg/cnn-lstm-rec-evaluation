@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Sensitivity to the training budget (pooled test set, 10 seeds, mean $\pm$ std, watts). Early stopping is the pre-specified main protocol; the fixed 10-epoch budget is reported as a sensitivity check. Positive relative differences favour the CNN-LSTM. $R^2$ and training time are means only. $p_{\text{flip}}$: exact two-sided paired sign-flip permutation test; W/L: seeds won/lost by the CNN-LSTM. Within each budget, bold marks the best learned model in each error and $R^2$ column.}
+\label{tab:training_budget}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Model & RMSE (W) & MAE (W) & $R^2$ & Median best epoch & Train time (s) \\
+\midrule
+\multicolumn{6}{l}{\textit{Fixed, 10 epochs}} \\
+Baseline LSTM & 359.5 $\pm$ 2.7 & 136.7 $\pm$ 9.2 & 0.862 & 10 & 33 \\
+CNN-LSTM & \textbf{356.1 $\pm$ 2.8} & \textbf{134.5 $\pm$ 4.6} & \textbf{0.865} & 10 & 52 \\
+PatchTST & 374.7 $\pm$ 3.1 & 163.3 $\pm$ 14.2 & 0.850 & 8.5 & 92 \\
+\multicolumn{6}{l}{\quad CNN-LSTM vs LSTM: RMSE +0.94\% ($p_{\text{flip}}$=0.014, W/L 8/2); MAE +1.66\% ($p_{\text{flip}}$=0.486, W/L 5/5)} \\
+\midrule
+\multicolumn{6}{l}{\textit{Early stopping ($\leq$50, patience 5)}} \\
+Baseline LSTM & \textbf{348.0 $\pm$ 2.4} & \textbf{126.3 $\pm$ 4.2} & \textbf{0.871} & 34 & 131 \\
+CNN-LSTM & 349.9 $\pm$ 3.9 & 129.3 $\pm$ 4.2 & 0.869 & 19.5 & 139 \\
+PatchTST & 370.0 $\pm$ 5.0 & 155.9 $\pm$ 11.8 & 0.854 & 15 & 184 \\
+\multicolumn{6}{l}{\quad CNN-LSTM vs LSTM: RMSE $-0.56$\% ($p_{\text{flip}}$=0.178, W/L 4/6); MAE $-2.45$\% ($p_{\text{flip}}$=0.096, W/L 2/8)} \\
+\midrule
+Persistence & 388.1 & 114.8 & 0.839 & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

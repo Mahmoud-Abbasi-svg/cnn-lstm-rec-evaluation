@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Data used per household (1 January 2020 01:00 to 12 February 2020 00:59, one-minute resolution). Rows: aligned minutes retained after removing missing power records. Missing min.: minutes without a power record. Windows: 60-minute input sequences whose inputs and spectral history lie in one contiguous segment of a single partition. The 70/15/15 split is applied to each household's own retained rows, so the partition boundaries differ slightly between households: the training partition ends between 09:59 and 12:39 on 30 January, the validation partition ends between 17:00 and 18:41 on 5 February, and the test partition ends on 12 February 00:59 for every household.}
+\label{tab:dataset_split}
+\begin{tabular}{lrrrrr}
+\toprule
+Household & Rows & Missing min. & Train win. & Val. win. & Test win. \\
+\midrule
+H1 & 60,402 & 78 & 38,116 & 8,346 & 7,871 \\
+H2 & 60,344 & 136 & 37,552 & 7,987 & 8,043 \\
+H3 & 60,405 & 75 & 37,843 & 8,347 & 8,055 \\
+H4 & 60,176 & 304 & 37,531 & 7,717 & 7,956 \\
+H5 & 60,404 & 76 & 38,496 & 8,228 & 7,750 \\
+H6 & 60,341 & 139 & 37,848 & 8,218 & 7,862 \\
+H7 & 59,943 & 537 & 37,200 & 8,158 & 7,636 \\
+H8 & 60,327 & 153 & 37,582 & 8,097 & 7,739 \\
+H9 & 60,318 & 162 & 37,264 & 7,958 & 7,855 \\
+H10 & 60,352 & 128 & 38,311 & 8,220 & 7,981 \\
+\midrule
+Total & 603,012 & 1,788 & 377,743 & 81,276 & 78,748 \\
+\bottomrule
+\end{tabular}
+\end{table}
