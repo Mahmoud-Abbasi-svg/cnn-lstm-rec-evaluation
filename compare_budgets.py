@@ -52,7 +52,7 @@ def main():
     pc = {met: bold(f"{p[met]:.{ND[met]}f}", pers_best[met]) for met in ("rmse", "mae", "r2")}
     rows += ["\\midrule", f"Persistence & {pc['rmse']} & {pc['mae']} & {pc['r2']} & -- & -- \\\\"]
     (ROOT / "results_es" / "summary" / "training_budget.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
-    tex = ("\\begin{table}[t]\n\\centering\n"
+    tex = ("\\begin{table}[!htbp]\n\\centering\n"
            "\\caption{Sensitivity to the training budget (pooled test set, 10 seeds, mean $\\pm$ std, watts). "
            "Early stopping is the pre-specified main protocol; the fixed 10-epoch budget is reported as a "
            "sensitivity check. Positive relative differences favour the CNN-LSTM. $R^2$ and training time are means "

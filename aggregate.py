@@ -289,7 +289,7 @@ def write_latex(S, models, tdir):
               + ", the validation partition ends " + span("val_period", 1)
               + ", and the test partition ends on " + span("test_period", 1) + " for every household.")
     (tdir / "table_a_dataset_split.tex").write_text(
-        "\\begin{table}[t]\n\\centering\n"
+        "\\begin{table}[!htbp]\n\\centering\n"
         "\\caption{Data used per household (1 January 2020 01:00 to 12 February 2020 00:59, one-minute resolution). "
         "Rows: aligned minutes retained after removing missing power records. Missing min.: minutes without a "
         "power record. Windows: 60-minute input sequences whose inputs and spectral history lie in one "
@@ -313,7 +313,7 @@ def write_latex(S, models, tdir):
     rows.append("Persistence ($\\hat{c}_t = c_{t-1}$) & "
                 + " & ".join(bold(f(p[met], ND[met]), k_p in best[met]) for met in METRICS) + " \\\\")
     (tdir / "table_b_main_benchmark.tex").write_text(
-        "\\begin{table}[t]\n\\centering\n"
+        "\\begin{table}[!htbp]\n\\centering\n"
         f"\\caption{{Main benchmark on the pooled test set (ten households, {n} seeds, mean $\\pm$ std). "
         "Errors are in watts after inverse scaling. The persistence row is a deterministic reference. "
         "Bold marks the best value in each column (lowest error, highest $R^2$), persistence included; it does "
@@ -341,7 +341,7 @@ def write_latex(S, models, tdir):
     null_note = ("" if any_sig else " None of the differences from \\texttt{nofft} is significant under the "
                  "sign test or the sign-flip permutation test.")
     (tdir / "table_c_fft_ablation.tex").write_text(
-        "\\begin{table}[t]\n\\centering\n"
+        "\\begin{table}[!htbp]\n\\centering\n"
         f"\\caption{{Causal spectral-feature ablation for the CNN-LSTM. Upper block: pooled test metrics of the "
         f"four input variants ({n} seeds, mean $\\pm$ std; RMSE and MAE in W); bold marks the best value in "
         "each column. Lower block: relative improvement over \\texttt{nofft} in \\% (positive values mean better "
@@ -373,7 +373,7 @@ def write_latex(S, models, tdir):
     k = len(models)
     head = " & ".join(LABEL[m] for m in models)
     (tdir / "table_d_household.tex").write_text(
-        "\\begin{table}[t]\n\\centering\n"
+        "\\begin{table}[!htbp]\n\\centering\n"
         f"\\caption{{Household profile and per-household test MAE (W) and $R^2$, mean over {n} seeds. "
         "Mean load is the average consumption over the 42-day study period. The same trained models as "
         "Table~\\ref{tab:main_benchmark} are evaluated on each household's test segment; the macro average "
@@ -405,7 +405,7 @@ def write_latex(S, models, tdir):
             bold(f"{d[m]['mae']['mean']:.1f}", i in b) + f" ({d[m]['mae_degradation_pct']:+.1f}\\%)"
             for i, m in enumerate(models)) + f" & {bold(f'{pers:.1f}', k in b)} (+0.0\\%) \\\\")
     (tdir / "table_e_robustness.tex").write_text(
-        "\\begin{table}[t]\n\\centering\n"
+        "\\begin{table}[!htbp]\n\\centering\n"
         f"\\caption{{Robustness: pooled test MAE in W ({n} seeds, mean) and its change relative to the clean "
         "condition; each percentage is the mean over seeds of the per-seed relative change. Perturbations are "
         "applied to the scaled test inputs only; models are trained on clean data. Persistence uses only the past "
@@ -433,7 +433,7 @@ def write_latex(S, models, tdir):
             rows.append(f"{mlabs[met]} & {sgn(r['rel_improvement_pct'])} & {r['p_sign']:.3f} & -- & -- & "
                         f"{r['wins']} / {r['ties']} / {r['losses']} \\\\")
     (tdir / "table_f_significance.tex").write_text(
-        "\\begin{table}[t]\n\\centering\n"
+        "\\begin{table}[!htbp]\n\\centering\n"
         f"\\caption{{Paired comparisons over {n} seeds. Relative improvement is positive when the first-named "
         "model is better. $p_{\\text{sign}}$: exact two-sided sign test; $p_{\\text{flip}}$: exact two-sided "
         "paired sign-flip permutation test; $d$: Cohen's $d$ of the paired differences; W/T/L: seeds "

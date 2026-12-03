@@ -82,7 +82,7 @@ def main():
     pers_cell = bold(f"{o['persistence_mae']:.1f}", 0 in b)
     rows.append(f"All test minutes & 100.0 & 100.0 & {pers_cell} & "
                 + " & ".join(bold(f"{o[m]:.1f}", i + 1 in b) for i, m in enumerate(MODELS)) + " \\\\")
-    tex = ("\\begin{table}[t]\n\\centering\n"
+    tex = ("\\begin{table}[!htbp]\n\\centering\n"
            f"\\caption{{Test MAE (W) by the size of the one-minute consumption step $|c_t - c_{{t-1}}|$, pooled over "
            f"households ({len(runs)} seeds, mean $\\pm$ std). Persistence's absolute error equals the step size, so "
            "its MAE in each band is the mean step. ``Share'' is the fraction of test minutes in the band; "
